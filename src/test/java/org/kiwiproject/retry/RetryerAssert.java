@@ -2,7 +2,7 @@ package org.kiwiproject.retry;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
-import static org.assertj.core.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import java.util.concurrent.Callable;
 
@@ -25,13 +25,7 @@ class RetryerAssert {
     }
 
     <T> RetryerAssert completesSuccessfullyCalling(Callable<T> callable) {
-        try {
-            result = retryer.call(callable);
-        } catch (RetryException e) {
-            fail("Received unexpected RetryException");
-        } catch (InterruptedException e) {
-            fail("Received unexpected InterruptedException");
-        }
+        result = assertDoesNotThrow(() -> retryer.call(callable));
         return this;
     }
 
